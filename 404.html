@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada | Yona Support</title>
+  <meta name="robots" content="noindex">
+  <!-- Estilos en línea: GitHub Pages sirve esta página desde cualquier ruta -->
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+      background:hsl(225 25% 15%);color:hsl(210 20% 90%);font-family:"Space Grotesk",system-ui,sans-serif}
+    h1{margin:0 0 1rem;font-size:2.25rem;font-weight:700}
+    p{margin:0 0 1rem;font-size:1.25rem;color:hsl(215 15% 55%)}
+    a{color:hsl(185 100% 45%);text-decoration:underline}
+    a:hover{color:hsl(185 100% 45% / .9)}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>404</h1>
+    <p id="nf-title">Página no encontrada</p>
+    <a id="nf-home" href="/">Volver al inicio</a>
+  </main>
+  <script>
+    (function () {
+      var en = false;
+      try { en = localStorage.getItem("lang") === "en"; } catch (e) {}
+      if (en) {
+        document.documentElement.lang = "en";
+        document.getElementById("nf-title").textContent = "Page not found";
+        document.getElementById("nf-home").textContent = "Return to home";
+      }
+      // En sitios de proyecto (usuario.github.io/repositorio/) el inicio está en /repositorio/
+      var seg = location.pathname.split("/")[1];
+      if (location.hostname.endsWith("github.io") && seg) {
+        fetch("/" + seg + "/assets/css/styles.css", { method: "HEAD" }).then(function (r) {
+          if (r.ok) document.getElementById("nf-home").href = "/" + seg + "/";
+        }).catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>
